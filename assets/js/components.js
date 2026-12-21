@@ -1,6 +1,10 @@
 import { CONFIG } from "./config.js";
 
-import { supabase } from "./supabase.js";
+import {
+    supabase,
+    getCurrentProfile,
+    logoutCurrentSession
+} from "./supabase.js";
 
 import {
     escapeHTML,
@@ -32,32 +36,35 @@ export async function renderNavbar() {
     }
 
     let user = null;
-    let isAdmin = false;
 
-    if (supabase) {
-        try {
-            const {
-                data: { session }
-            } = await supabase.auth.getSession();
+let isAdmin = false;
 
-            user = session?.user ?? null;
+if (supabase) {
+    try {
+        const {
+            data: { session }
+        } = await supabase.auth.getSession();
 
-            if (user) {
-                const { data: profile } = await supabase
-                    .from("profiles")
-                    .select("role, account_status")
-                    .eq("id", user.id)
-                    .maybeSingle();
+        if (session?.user) {
+            const profile =
+                await getCurrentProfile();
 
-                isAdmin =
-                    profile?.role === "admin" &&
-                    profile?.account_status === "active";
+            if (
+                profile &&
+                profile.id === session.user.id &&
+                profile.account_status === "active" &&
+                profile.email_verified
+            ) {
+                user = session.user;
+
+                isAdmin = profile.role === "admin";
             }
-        } catch {
-            user = null;
         }
+    } catch {
+        user = null;
+        isAdmin = false;
     }
-
+}
     const guestActions = `
         <a
             href="login.html"
@@ -73,102 +80,127 @@ export async function renderNavbar() {
         </a>
     `;
 
-    const authenticatedActions = `
-        <a
-            href="notifications.html"
-            class="notification-button"
-            aria-label="Notifications">
-            <i class="bi bi-bell"></i>
+   const authenticatedActions = `
+    <a
+        href="notifications.html"
+        class="notification-button"
+        aria-label="Notifications">
 
-            <span
-                id="notification-count"
-                class="notification-count d-none">
-                0
-            </span>
-        </a>
+        <i class="bi bi-bell"></i>
 
-        <div class="dropdown">
-            <button
-                type="button"
-                class="btn btn-primary dropdown-toggle"
-                data-bs-toggle="dropdown"
-                aria-expanded="false">
-                <i class="bi bi-person-circle me-1"></i>
-                Account
-            </button>
+        <span
+            id="notification-count"
+            class="notification-count d-none">
+            0
+        </span>
 
-            <ul class="dropdown-menu dropdown-menu-end">
-                <li>
-                    <a
-                        class="dropdown-item"
-                        href="dashboard.html">
-                        <i class="bi bi-grid me-2"></i>
-                        Dashboard
-                    </a>
-                </li>
+    </a>
 
-                <li>
-                    <a
-                        class="dropdown-item"
-                        href="my-reports.html">
-                        <i class="bi bi-file-text me-2"></i>
-                        My Reports
-                    </a>
-                </li>
+    <div class="dropdown">
 
-                <li>
-                    <a
-                        class="dropdown-item"
-                        href="my-claims.html">
-                        <i class="bi bi-patch-check me-2"></i>
-                        My Claims
-                    </a>
-                </li>
+        <button
+            type="button"
+            class="btn btn-primary dropdown-toggle"
+            data-bs-toggle="dropdown"
+            aria-expanded="false">
 
-                <li>
-                    <a
-                        class="dropdown-item"
-                        href="profile.html">
-                        <i class="bi bi-person me-2"></i>
-                        My Profile
-                    </a>
-                </li>
+            <i class="bi bi-person-circle me-1"></i>
 
-                ${
-                    isAdmin
-                        ? `
+            ${isAdmin ? "Administrator" : "Account"}
+
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end">
+
+            ${
+                isAdmin
+                    ? `
                         <li>
-                            <hr class="dropdown-divider">
+                            <a
+                                class="dropdown-item"
+                                href="admin.html">
+
+                                <i class="bi bi-shield-lock me-2"></i>
+
+                                Admin Dashboard
+
+                            </a>
+                        </li>
+                    `
+                    : `
+                        <li>
+                            <a
+                                class="dropdown-item"
+                                href="dashboard.html">
+
+                                <i class="bi bi-grid me-2"></i>
+
+                                Dashboard
+
+                            </a>
                         </li>
 
                         <li>
                             <a
                                 class="dropdown-item"
-                                href="admin.html">
-                                <i class="bi bi-shield-lock me-2"></i>
-                                Admin Panel
+                                href="my-reports.html">
+
+                                <i class="bi bi-file-text me-2"></i>
+
+                                My Reports
+
                             </a>
                         </li>
-                        `
-                        : ""
-                }
 
-                <li>
-                    <hr class="dropdown-divider">
-                </li>
+                        <li>
+                            <a
+                                class="dropdown-item"
+                                href="my-claims.html">
 
-                <li>
-                    <button
-                        type="button"
-                        class="dropdown-item text-danger"
-                        id="logout-button">
-                        <i class="bi bi-box-arrow-right me-2"></i>
-                        Logout
-                    </button>
-                </li>
-            </ul>
-        </div>
-    `;
+                                <i class="bi bi-patch-check me-2"></i>
+
+                                My Claims
+
+                            </a>
+                        </li>
+
+                        <li>
+                            <a
+                                class="dropdown-item"
+                                href="profile.html">
+
+                                <i class="bi bi-person me-2"></i>
+
+                                My Profile
+
+                            </a>
+                        </li>
+                    `
+            }
+
+            <li>
+                <hr class="dropdown-divider">
+            </li>
+
+            <li>
+
+                <button
+                    type="button"
+                    class="dropdown-item text-danger"
+                    id="logout-button">
+
+                    <i class="bi bi-box-arrow-right me-2"></i>
+
+                    Logout
+
+                </button>
+
+            </li>
+
+        </ul>
+
+    </div>
+`;
 
     container.innerHTML = `
         <nav class="navbar navbar-expand-lg site-navbar">
@@ -278,20 +310,31 @@ async function handleLogout() {
         return;
     }
 
-    const { error } = await supabase.auth.signOut({
-        scope: "local"
-    });
+    const button = document.getElementById(
+        "logout-button"
+    );
 
-    if (error) {
+    if (button) {
+        button.disabled = true;
+    }
+
+    try {
+        await logoutCurrentSession();
+
+        window.location.replace(
+            "index.html"
+        );
+
+    } catch {
         showToast(
             "Unable to log out. Please try again.",
             "error"
         );
 
-        return;
+        if (button) {
+            button.disabled = false;
+        }
     }
-
-    window.location.replace("index.html");
 }
 
 export async function refreshNotificationCount(userId) {

@@ -14,11 +14,9 @@ export const isConfigured = Boolean(
 
 export function getSessionMode() {
     try {
-        const persistentMode = localStorage.getItem(
+        return localStorage.getItem(
             SESSION_MODE_KEY
-        );
-
-        return persistentMode === "persistent"
+        ) === "persistent"
             ? "persistent"
             : "session";
     } catch {
@@ -27,26 +25,28 @@ export function getSessionMode() {
 }
 
 export function setSessionMode(rememberMe) {
-    if (rememberMe) {
-        sessionStorage.removeItem(
-            AUTH_STORAGE_KEY
-        );
+    const mode = rememberMe
+        ? "persistent"
+        : "session";
 
+    if (getSessionMode() === mode) {
+        return;
+    }
+
+    localStorage.removeItem(AUTH_STORAGE_KEY);
+
+    sessionStorage.removeItem(AUTH_STORAGE_KEY);
+
+    if (rememberMe) {
         localStorage.setItem(
             SESSION_MODE_KEY,
             "persistent"
         );
-
-        return;
+    } else {
+        localStorage.removeItem(
+            SESSION_MODE_KEY
+        );
     }
-
-    localStorage.removeItem(
-        AUTH_STORAGE_KEY
-    );
-
-    localStorage.removeItem(
-        SESSION_MODE_KEY
-    );
 }
 
 function getAuthStorage() {
@@ -89,7 +89,7 @@ export const supabase = isConfigured
 
                 autoRefreshToken: true,
 
-                detectSessionInUrl: true
+                detectSessionInUrl: false
             }
         }
     )
@@ -108,45 +108,65 @@ export function requireSupabase() {
 export async function getCurrentUser() {
     const client = requireSupabase();
 
+    const { data: sessionData, error: sessionError } =
+        await client.auth.getSession();
+
+    if (sessionError) {
+        throw sessionError;
+    }
+
+    if (!sessionData.session) {
+        return null;
+    }
+
     const {
         data: { user },
         error
     } = await client.auth.getUser();
 
-    if (error || !user) {
-        return null;
+    if (error) {
+        if (
+            error.status === 401 ||
+            error.status === 403
+        ) {
+            return null;
+        }
+
+        throw error;
     }
 
-    return user;
+    return user ?? null;
 }
 
 export async function getCurrentProfile() {
     const client = requireSupabase();
 
-    const user = await getCurrentUser();
-
-    if (!user) {
-        return null;
-    }
-
     const { data, error } = await client
-        .from("profiles")
-        .select(`
-            id,
-            full_name,
-            email,
-            roll_number,
-            department,
-            academic_year,
-            role,
-            account_status,
-            created_at
-        `)
-        .eq("id", user.id)
+        .rpc("get_my_account")
         .maybeSingle();
 
     if (error) {
         throw error;
+    }
+
+    return data ?? null;
+}
+
+export async function getRegistrationSettings() {
+    const client = requireSupabase();
+
+    const { data, error } = await client.rpc(
+        "get_registration_settings"
+    );
+
+    if (error) {
+        throw error;
+    }
+
+    if (!data?.college_email_domain) {
+        throw new Error(
+            "REGISTRATION_NOT_CONFIGURED"
+        );
     }
 
     return data;
@@ -171,4 +191,26 @@ export async function getCategories() {
     }
 
     return data ?? [];
+}
+
+export async function logoutCurrentSession() {
+    const client = requireSupabase();
+
+    const { error } = await client.auth.signOut({
+        scope: "local"
+    });
+
+    if (error) {
+        throw error;
+    }
+
+    sessionStorage.removeItem(
+        "campusfind-return-to"
+    );
+}
+
+export function getDashboardUrl(profile) {
+    return profile?.role === "admin"
+        ? "admin.html"
+        : "dashboard.html";
 }
