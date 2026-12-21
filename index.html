@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Report, search and recover lost belongings on campus through the Campus Lost and Found Portal.">
+
+    <meta
+        name="theme-color"
+        content="#1E3A8A">
+
+    <title>
+        Campus Lost & Found Portal | CampusFind
+    </title>
+
+    <!-- Google Fonts -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Application styles -->
+    <link
+        rel="stylesheet"
+        href="assets/css/style.css">
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <!-- Shared navigation -->
+    <header id="navbar-container"></header>
+
+    <main id="main-content">
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+
+                <div class="row align-items-center g-5">
+
+                    <div class="col-lg-7">
+
+                        <div class="hero-label">
+                            <span class="hero-label-icon">
+                                <i class="bi bi-mortarboard-fill"></i>
+                            </span>
+
+                            Campus Lost & Found Portal
+                        </div>
+
+                        <h1 class="hero-title">
+                            Lost Something
+                            <span>on Campus?</span>
+                        </h1>
+
+                        <p class="hero-description">
+                            Find your belongings or help someone
+                            recover theirs.
+                        </p>
+
+                        <p class="hero-supporting-text">
+                            One trusted place to report missing
+                            items, discover found belongings and
+                            reconnect with what matters.
+                        </p>
+
+                        <!-- Search -->
+                        <form
+                            id="hero-search-form"
+                            class="hero-search"
+                            action="browse.html"
+                            method="get"
+                            role="search">
+
+                            <label
+                                for="hero-search-input"
+                                class="visually-hidden">
+                                Search for an item
+                            </label>
+
+                            <i class="bi bi-search search-icon"></i>
+
+                            <input
+                                type="search"
+                                id="hero-search-input"
+                                name="q"
+                                placeholder="Search for a wallet, phone, ID card..."
+                                maxlength="120"
+                                autocomplete="off">
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary">
+                                Search
+                                <i class="bi bi-arrow-right ms-1"></i>
+                            </button>
+
+                        </form>
+
+                        <div class="hero-actions">
+
+                            <a
+                                href="browse.html"
+                                class="btn btn-primary btn-lg">
+
+                                <i class="bi bi-grid me-2"></i>
+                                Browse Items
+
+                            </a>
+
+                            <a
+                                href="report.html?type=lost"
+                                class="btn btn-outline-primary btn-lg">
+
+                                <i class="bi bi-plus-circle me-2"></i>
+                                Report Lost Item
+
+                            </a>
+
+                        </div>
+
+                        <div class="hero-trust">
+
+                            <span>
+                                <i class="bi bi-shield-check"></i>
+                                Admin-reviewed reports
+                            </span>
+
+                            <span>
+                                <i class="bi bi-lock"></i>
+                                Privacy-conscious claims
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Decorative Illustration -->
+                    <div
+                        class="col-lg-5"
+                        aria-hidden="true">
+
+                        <div class="hero-visual">
+
+                            <div class="visual-orbit orbit-one"></div>
+                            <div class="visual-orbit orbit-two"></div>
+
+                            <div class="visual-center">
+
+                                <div class="visual-center-icon">
+                                    <i class="bi bi-search-heart"></i>
+                                </div>
+
+                                <span>
+                                    Every item has
+                                    <strong>a way home.</strong>
+                                </span>
+
+                            </div>
+
+                            <div class="floating-item floating-bag">
+                                <i class="bi bi-backpack"></i>
+                            </div>
+
+                            <div class="floating-item floating-phone">
+                                <i class="bi bi-phone"></i>
+                            </div>
+
+                            <div class="floating-item floating-wallet">
+                                <i class="bi bi-wallet2"></i>
+                            </div>
+
+                            <div class="floating-item floating-keys">
+                                <i class="bi bi-key"></i>
+                            </div>
+
+                            <div class="floating-item floating-book">
+                                <i class="bi bi-book"></i>
+                            </div>
+
+                            <div class="visual-dot dot-one"></div>
+                            <div class="visual-dot dot-two"></div>
+                            <div class="visual-dot dot-three"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section
+            class="stats-section"
+            aria-labelledby="stats-heading">
+
+            <div class="container">
+
+                <h2
+                    id="stats-heading"
+                    class="visually-hidden">
+                    Campus statistics
+                </h2>
+
+                <div
+                    class="stats-panel"
+                    id="stats-panel"
+                    aria-busy="true">
+
+                    <div class="row g-0">
+
+                        <div class="col-lg-3 col-6">
+                            <div class="stat-item">
+
+                                <div class="stat-icon stat-blue">
+                                    <i class="bi bi-clipboard-data"></i>
+                                </div>
+
+                                <div>
+                                    <span
+                                        class="stat-value"
+                                        id="stat-total">
+                                        —
+                                    </span>
+
+                                    <span class="stat-label">
+                                        Items Reported
+                                    </span>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-6">
+                            <div class="stat-item">
+
+                                <div class="stat-icon stat-green">
+                                    <i class="bi bi-check-circle"></i>
+                                </div>
+
+                                <div>
+                                    <span
+                                        class="stat-value"
+                                        id="stat-returned">
+                                        —
+                                    </span>
+
+                                    <span class="stat-label">
+                                        Items Returned
+                                    </span>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-6">
+                            <div class="stat-item">
+
+                                <div class="stat-icon stat-orange">
+                                    <i class="bi bi-hourglass-split"></i>
+                                </div>
+
+                                <div>
+                                    <span
+                                        class="stat-value"
+                                        id="stat-active">
+                                        —
+                                    </span>
+
+                                    <span class="stat-label">
+                                        Active Reports
+                                    </span>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-6">
+                            <div class="stat-item">
+
+                                <div class="stat-icon stat-purple">
+                                    <i class="bi bi-people"></i>
+                                </div>
+
+                                <div>
+                                    <span
+                                        class="stat-value"
+                                        id="stat-students">
+                                        —
+                                    </span>
+
+                                    <span class="stat-label">
+                                        Registered Students
+                                    </span>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="stats-message d-none"
+                        id="stats-message"
+                        role="status">
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Items -->
+        <section
+            class="section-padding"
+            id="recent-items">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-eyebrow">
+                            CAMPUS BULLETIN
+                        </span>
+
+                        <h2>
+                            Recently Reported Items
+                        </h2>
+
+                        <p>
+                            Check the latest approved reports from
+                            around your campus.
+                        </p>
+                    </div>
+
+                    <a
+                        class="btn btn-outline-primary"
+                        href="browse.html">
+
+                        View All Items
+                        <i class="bi bi-arrow-right ms-2"></i>
+
+                    </a>
+
+                </div>
+
+                <div
+                    class="row g-4"
+                    id="recent-items-container"
+                    aria-live="polite"
+                    aria-busy="true">
+
+                    <div class="col-12">
+                        <div class="loading-state">
+
+                            <div
+                                class="spinner-border text-primary"
+                                role="status">
+
+                                <span class="visually-hidden">
+                                    Loading...
+                                </span>
+
+                            </div>
+
+                            <p>Loading recent reports...</p>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section
+            class="how-section section-padding"
+            id="how-it-works">
+
+            <div class="container">
+
+                <div class="text-center section-title-center">
+
+                    <span class="section-eyebrow">
+                        SIMPLE AND SECURE
+                    </span>
+
+                    <h2>How It Works</h2>
+
+                    <p>
+                        Four simple steps to reconnect with
+                        your belongings.
+                    </p>
+
+                </div>
+
+                <div class="row g-4">
+
+                    <div class="col-xl-3 col-md-6">
+                        <article class="step-card h-100">
+
+                            <span class="step-number">
+                                01
+                            </span>
+
+                            <div class="step-icon step-blue">
+                                <i class="bi bi-file-earmark-plus"></i>
+                            </div>
+
+                            <h3>Report an Item</h3>
+
+                            <p>
+                                Submit a lost or found report with
+                                a description, location and an
+                                optional photograph.
+                            </p>
+
+                        </article>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6">
+                        <article class="step-card h-100">
+
+                            <span class="step-number">
+                                02
+                            </span>
+
+                            <div class="step-icon step-purple">
+                                <i class="bi bi-search"></i>
+                            </div>
+
+                            <h3>Browse Reports</h3>
+
+                            <p>
+                                Search approved reports and filter
+                                items by category, location or
+                                report type.
+                            </p>
+
+                        </article>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6">
+                        <article class="step-card h-100">
+
+                            <span class="step-number">
+                                03
+                            </span>
+
+                            <div class="step-icon step-orange">
+                                <i class="bi bi-patch-check"></i>
+                            </div>
+
+                            <h3>Submit a Claim</h3>
+
+                            <p>
+                                Provide private identifying
+                                information so an administrator
+                                can verify ownership.
+                            </p>
+
+                        </article>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6">
+                        <article class="step-card h-100">
+
+                            <span class="step-number">
+                                04
+                            </span>
+
+                            <div class="step-icon step-green">
+                                <i class="bi bi-box-seam"></i>
+                            </div>
+
+                            <h3>Recover Your Item</h3>
+
+                            <p>
+                                Follow the approved handover
+                                instructions and safely recover
+                                your belongings.
+                            </p>
+
+                        </article>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta-section section-padding">
+
+            <div class="container">
+
+                <div class="cta-panel">
+
+                    <div class="row align-items-center g-4">
+
+                        <div class="col-lg-8">
+
+                            <span class="cta-label">
+                                <i class="bi bi-heart-fill"></i>
+                                MAKE A DIFFERENCE
+                            </span>
+
+                            <h2>
+                                Found something on campus?
+                            </h2>
+
+                            <p>
+                                A small act of kindness can make
+                                someone's day. Report the item and
+                                help it find its way home.
+                            </p>
+
+                        </div>
+
+                        <div class="col-lg-4 text-lg-end">
+
+                            <a
+                                class="btn btn-light btn-lg"
+                                href="report.html?type=found">
+
+                                <i class="bi bi-plus-circle me-2"></i>
+                                Report Found Item
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Shared footer -->
+    <div id="footer-container"></div>
+
+    <!-- Toast notifications -->
+    <div
+        id="toast-container"
+        class="toast-container position-fixed bottom-0 end-0 p-3"
+        aria-live="polite">
+    </div>
+
+    <noscript>
+        <div class="alert alert-warning m-3">
+            JavaScript must be enabled to use the Campus Lost
+            & Found Portal.
+        </div>
+    </noscript>
+
+    <!-- Bootstrap -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- Application -->
+    <script
+        type="module"
+        src="assets/js/home.js">
+    </script>
+
+</body>
+
+</html>

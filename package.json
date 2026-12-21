@@ -1,0 +1,14 @@
+{
+  "name": "campus-lost-found",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Campus Lost & Found Portal",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && npx --yes serve@14 dist"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
